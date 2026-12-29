@@ -286,6 +286,8 @@ async def export_csv(session_id: int, db: AsyncSession = Depends(get_db)):
     from services import export_session_to_csv
     import os
     
+import utils.transport
+import utils.session
     filepath = await export_session_to_csv(session_id, db)
     if not filepath:
         raise HTTPException(status_code=404, detail="Session not found")
